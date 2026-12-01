@@ -1,63 +1,126 @@
-# PixelPlay
+<div align="center">
 
-Marketplace game digital (PC & konsol) — dengan pengiriman instan dan pembayaran aman. Repositori ini berisi tiga implementasi/bagian dari proyek PixelPlay yang dikembangkan secara terpisah.
+<img src="react/src/assets/logo-icon.png" alt="PixelPlay Logo" width="96" />
 
-## Struktur Repo
+<h3>PixelPlay — Marketplace Game Digital PC &amp; Konsol</h3>
 
-| Folder | Deskripsi | Stack |
-| --- | --- | --- |
-| [`tailwind/`](./tailwind) | Landing page statis (marketing page) | Vite + Tailwind CSS v4 + Vanilla JS |
-| [`react/`](./react) | Storefront/katalog game interaktif (data statis, siap deploy ke Vercel) | React 18 + Vite + React Router + Tailwind CSS v4 |
-| [`laravel/`](./laravel) | Backend & REST API — autentikasi admin, panel admin CRUD, API publik | Laravel + PHP + MySQL |
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-5.4_%2F_8.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
 
-Setiap folder adalah proyek yang berdiri sendiri dan memiliki dependency serta cara menjalankan masing-masing. Lihat README di tiap folder untuk instruksi instalasi dan detail teknis lengkap:
+<p>
+  <a href="#fitur-utama">Fitur Utama</a> •
+  <a href="#arsitektur-proyek">Arsitektur</a> •
+  <a href="#tech-stack">Tech Stack</a> •
+  <a href="#cara-menjalankan">Cara Menjalankan</a> •
+  <a href="#dokumentasi">Dokumentasi</a>
+</p>
 
-- [README — React](./react/README.md)
-- [README — Tailwind](./tailwind/README.md)
+</div>
 
-## Ringkasan Tiap Bagian
+---
 
-### `tailwind` — Landing Page
+## Tentang PixelPlay
 
-Halaman landing/marketing statis PixelPlay: hero, alasan memilih PixelPlay, genre, game unggulan, game terbaru, dan ajakan komunitas. Tanpa backend, cocok untuk showcase awal produk.
+**PixelPlay** adalah proyek marketplace game digital (PC &amp; konsol) dengan tiga modul terpisah yang dikembangkan secara bertahap: halaman landing statis (`tailwind/`), storefront katalog interaktif (`react/`), serta backend panel admin &amp; REST API (`laravel/`).
 
-```bash
+---
+
+## Fitur Utama
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Landing Page &amp; Storefront (<code>tailwind/</code> &amp; <code>react/</code>)</h3>
+      <ul>
+        <li><b>Marketing Landing Page</b>: Hero game, alasan memilih PixelPlay, pilihan genre, daftar game unggulan &amp; terbaru berbasis Vite + Tailwind CSS v4.</li>
+        <li><b>Katalog Game Interaktif</b>: Pencarian &amp; filter berdasarkan genre/platform, halaman detail tiap game, animasi Framer Motion, serta keranjang belanja lokal.</li>
+        <li><b>Vercel-Ready SPA</b>: Storefront React sudah dikonfigurasi dengan <code>tsc --noEmit</code> typecheck dan siap deploy statis.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Backend Admin &amp; REST API (<code>laravel/</code>)</h3>
+      <ul>
+        <li><b>Panel Admin Terautentikasi</b>: Dashboard &amp; CRUD lengkap untuk Game, Kategori, dan Platform (dilindungi middleware admin &amp; FormRequest validation).</li>
+        <li><b>REST API Publik</b>: Endpoint <code>/api/games</code>, <code>/api/categories</code>, dan <code>/api/platforms</code> memakai Laravel API Resources.</li>
+        <li><b>Seeder &amp; Media Cover</b>: Seeder awal untuk Admin, Kategori, Platform, &amp; Game beserta penyimpanan gambar cover (<code>CoverImageStore</code>).</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Arsitektur Proyek
+
+```mermaid
+flowchart LR
+    A["tailwind/\nLanding Page Marketing"] -.-> B["react/\nStorefront Katalog & Keranjang"]
+    B -.->|"Target Integrasi API"| C["laravel/\nREST API /api/games & Admin Panel"]
+    C --> D["MySQL / SQLite\nGames · Categories · Platforms"]
+```
+
+---
+
+## Tech Stack
+
+| Modul | Teknologi |
+| :--- | :--- |
+| **`tailwind/` (Landing)** | Vite `^8.2` • Tailwind CSS `^4.3` • Vanilla JavaScript • HTML5 |
+| **`react/` (Storefront)** | React `18.3` • TypeScript `^5.7` • React Router `v6` • Tailwind CSS `^4.2` • Framer Motion `^12.4` • Vite `5.4` |
+| **`laravel/` (Backend)** | Laravel `^12.0` • PHP `^8.2` • MySQL / SQLite • PHPUnit `^11.5` • Laravel Pint |
+
+<details>
+<summary><b>Struktur Direktori Monorepo</b></summary>
+
+```text
+PIXELPLAY/
+├── tailwind/                    # Landing page statis Vite + Tailwind v4
+├── react/                       # Storefront katalog game React 18 + TS + Framer Motion
+├── laravel/                     # Backend Laravel 12: Admin CRUD, API Resources, Seeders & PHPUnit
+└── LICENSE                      # MIT License
+```
+
+</details>
+
+---
+
+## Cara Menjalankan
+
+### 1. Landing Page (`tailwind/`)
+```powershell
 cd tailwind
 npm install
 npm run dev
-````
-
-### `react` — Storefront/Katalog
-
-Versi interaktif dengan katalog game, filter, halaman detail per game, dan keranjang belanja. Data game masih statis di dalam kode (`src/data/games.ts`) dan belum terhubung ke backend. Siap deploy langsung ke Vercel.
-
-```bash
-cd react
-npm install
-npm run dev
 ```
 
-### `laravel` — Backend & REST API
+### 2. Storefront (`react/`)
+```powershell
+cd react
+npm install
+npm run dev        # atau: npm run typecheck && npm run build
+```
 
-Backend dengan panel admin (CRUD Game, Kategori, Platform) dan REST API publik (`/api/games`, `/api/categories`, `/api/platforms`) yang dirancang untuk dikonsumsi oleh front-end seperti `react`. Database dan data awal dihasilkan melalui seeder.
-
-```bash
+### 3. Backend &amp; Admin (`laravel/`)
+```powershell
 cd laravel
 composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate:fresh --seed
+composer setup     # salin .env, key:generate, dan migrate:fresh --seed
 php artisan serve
 ```
 
-## Status & Alur Pengembangan
+---
 
-Proyek ini dikembangkan bertahap:
+## Dokumentasi
 
-1. **Landing page** (`tailwind`) — tahap awal, memperkenalkan produk.
-2. **Storefront front-end** (`react`) — katalog dan UX belanja, masih menggunakan data dummy.
-3. **Backend & REST API** (`laravel`) — menyediakan data sungguhan dan panel admin; dirancang agar dapat menggantikan data statis di `react` pada tahap integrasi berikutnya.
+- [react/README.md](react/README.md) — Panduan &amp; detail teknis aplikasi Storefront React.
+- [tailwind/README.md](tailwind/README.md) — Panduan halaman landing marketing Tailwind.
 
-Ketiga bagian saat ini belum terhubung satu sama lain secara otomatis. Front-end React masih menggunakan data statisnya sendiri dan belum memanggil API dari Laravel. Integrasi penuh (React mengonsumsi REST API Laravel) merupakan langkah pengembangan selanjutnya.
-
-```
+<div align="center">
+  <br />
+  <img src="react/src/assets/logo-icon.png" alt="PixelPlay Icon" width="40" />
+  <br />
+  <sub>Built with React, Tailwind CSS &amp; Laravel 12 — PixelPlay Digital Game Marketplace</sub>
+</div>
